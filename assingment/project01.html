@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Access | Login & Sign Up</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --border: #25314d;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #3e88f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      display:grid;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #18233c 0%, var(--bg) 65%);
+      color: var(--text);
+      padding: 20px;
+    }
+
+    .auth-brand{
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .brand h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    /* Switcher Tabs */
+    .tabs {
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      background: #0d1320;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+    }
+
+    /* Form Layout */
+    .form-face {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .form-face.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .field input {
+      width: 100%;
+      background: #0d1320;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-pass:hover {
+      color: var(--text);
+    }
+
+    .row-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .row-options label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .row-options a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .row-options a:hover {
+      text-decoration: underline;
+    }
+
+    /* Password Strength Bar */
+    .strength-bar {
+      height: 4px;
+      background: #1e293b;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--danger);
+      transition: width 0.25s, background 0.25s;
+    }
+
+    .submit-btn {
+      margin-top: 4px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .submit-btn:active {
+      transform: scale(0.99);
+    }
+
+    .status-msg {
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: none;
+      text-align: center;
+    }
+
+    .status-msg.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--danger);
+      color: #fca5a5;
+    }
+
+    .status-msg.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--accent);
+      color: #6ee7b7;
+    }
+
+    .switch-hint {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .switch-hint button {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .switch-hint button:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-card">
+    <div class="auth-card"
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <h1 id="cardTitle">Welcome To Blessings Outfitters<p></p>
+    </div>
+
+    <!-- Login / Sign Up Switcher -->
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" id="tabLogin" role="tab" aria-selected="true">Log In</button>
+      <button type="button" class="tab-btn" id="tabSignup" role="tab" aria-selected="false">Sign Up</button>
+    </div>
+
+    <div id="statusBox" class="status-msg" role="alert"></div>
+
+    <!-- LOGIN FACE -->
+    <form class="form-face active" id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginEmail">Email Address</label>
+        <input type="email" id="loginEmail" placeholder="you@example.com" required>
+      </div>
+
+      <div class="field">
+        <label for="loginPass">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="loginPass" placeholder="••••••••" required>
+          <button type="button" class="toggle-pass" data-target="loginPass">Show</button>
+        </div>
+      </div>
+
+      <button type="button" class="tab-btn active" id="tabLogin" role="tab" aria-click="true">Log In</button>
+
+      <p class="switch-hint">
+        Don't have an account ? <button type="button" id="goLogin">Sign Up</button>
+      </p>
+    </form>
+  </div>
+
+  <script>
+    const tabLogin = document.getElementById("tabLogin");
+    const tabSignup = document.getElementById("tabSignup");
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+    const cardTitle = document.getElementById("cardTitle");
+    const cardSubtitle = document.getElementById("cardSubtitle");
+    const statusBox = document.getElementById("statusBox");
+
+    function showStatus(msg, type) {
+      statusBox.textContent = msg;
+      statusBox.className = "status-msg " + type;
+    }
+
+    function clearStatus() {
+      statusBox.className = "status-msg";
+      statusBox.textContent = "";
+    }
+
+    function switchFace(mode) {
+      clearStatus();
+      const isLogin = mode === "login";
+
+      tabLogin.classList.toggle("active", isLogin);
+      tabSignup.classList.toggle("active", !isLogin);
+      tabLogin.setAttribute("aria-selected", isLogin);
+      tabSignup.setAttribute("aria-selected", !isLogin);
+
+      loginForm.classList.toggle("active", isLogin);
+      signupForm.classList.toggle("active", !isLogin);
+
+      cardTitle.textContent = isLogin ? "Welcome Back" : "Create Account";
+      cardSubtitle.textContent = isLogin
+        ? "Enter your credentials to access your dashboard"
+        : "Sign up in seconds to get started";
+    }
+
+    tabLogin.addEventListener("click", () => switchFace("login"));
+    

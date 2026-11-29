@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <link rel="js" href="foru.js">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A little something for you</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="float" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<section class="page" data-p="0">
+  <span class="emoji" style="--d:.1">😔🧸🌸</span>
+  <h2 style="--d:.4">Hello <span class="who" id="name" contenteditable="true" spellcheck="false" aria-label="Type their name">Baby</span></h2>
+  <p style="--d:.8">I made something small, just for you. It only takes a minute if you don't mind.</p>
+  <button class="bar" style="--d:1.2" data-next type="button">Open it
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <span class="hint" style="--d:1.6">(tap the name above to change it)</span>
+</section>
+
+<section class="page" data-p="1">
+  <span class="emoji" style="--d:.1">🎀</span>
+  <h2 style="--d:.4">A tiny story</h2>
+  <p style="--d:.9">Once upon a time, there was a little teddy who got a few things wrong and messy with his lover .</p>
+  <p style="--d:1.9">He sat by the window all day, watching the door, hoping his favourite person would walk through it and he'll make it right to her.</p>
+  <button class="bar" style="--d:2.9" data-next type="button">guess what happened?
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</section>
+
+<section class="page" data-p="2">
+  <span class="emoji" style="--d:.1">💗</span>
+  <h2 style="--d:.4">He kept a list</h2>
+  <div class="card" style="--d:1"><b>☀️</b><span>Your laugh makes bad days feel lighter.</span></div>
+  <div class="card" style="--d:2"><b>🌸</b><span>You care about people, even when it’s hard.</span></div>
+  <div class="card" style="--d:3"><b>🏡</b><span>Being around you feels like home.</span></div>
+    <div class="card" style="--d:4"><b>💛</b><span>You make me feel seen and understood.</span></div>
+    <div class="card" style="--d:5"><b>🧸</b><span>I know you won't believe it but you're my favourite person in the world.</span></div>
+  <button class="bar" style="--d:4" data-next type="button">There’s one more page
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</section>
+
+<section class="page" data-p="3">
+  <h1 id="title" aria-label="I’m sorry"></h1>
+  <p style="--d:1.8" id="l1">I know for the past few days I've been distant and not myself.</p>
+  <p style="--d:2.8" id="l2">You deserve attention, made feel loved, I should your second home when things get hard out there  and I'm deeply sorry baby. I promise to do better.</p>
+  <p style="--d:3.8" id="l3">I hope you can forgive me and promise me to when things go the way u don't want to you'll tell me...?</p>
+  <p style="--d:4.8" id="l4">I love you so much and I don't want to lose you😟😔😟😔.</p>
+  <button class="bar beat" style="--d:3.8" id="forgive" type="button">please forgive me baby? 😟💛</button>
+  <button class="again" style="--d:4.2" id="again" type="button">start over</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

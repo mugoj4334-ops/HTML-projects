@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MUNCHY | Hot Food, Delivered Fast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header id="hdr" hidden>
+  <div class="wrap nav">
+    <button class="logo" data-nav="home" type="button">MUNCHY</button>
+    <nav aria-label="Main">
+      <button type="button" data-nav="home" id="nav-home">Home</button>
+      <button type="button" data-nav="menu" id="nav-menu">Menu</button>
+      <button type="button" data-nav="checkout" id="nav-checkout">Checkout</button>
+    </nav>
+    <div class="nav-r">
+      <button type="button" class="pill" id="userBadge">👤 Sign In</button>
+      <button type="button" class="cart-btn" data-nav="checkout" aria-label="Open cart">Cart <span id="count">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- AUTH -->
+<section class="app-view" id="view-auth">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="float" style="top:8%;left:6%">🍔</div><div class="float" style="top:14%;right:8%;animation-delay:1.2s">🍕</div>
+  <div class="float" style="bottom:12%;left:8%;animation-delay:2s">🍜</div><div class="float" style="bottom:10%;right:7%;animation-delay:.7s">🍩</div>
+  <div class="auth-shell">
+    <div class="auth-show">
+      <span class="badge">🔥 Hot &amp; Fresh in Nakuru</span>
+      <div><h2>Cravings answered in <em>minutes.</em></h2>
+      <p style="margin-top:10px">Sign in to save your orders, pay with M-Pesa and use promo codes like MUNCHY10.</p></div>
+      <div><div class="tick">🍔 Munch Burger ordered 2m ago</div><div class="tick">🍕 Pepperoni Pizza out for delivery</div><div class="tick">🥭 Mango Smoothie 5.0 ★ rated</div></div>
+    </div>
+    <div class="auth-card">
+      <div><h1 id="authTitle">Welcome Back!</h1><p class="s" id="authSub">Log in to your Munchy kitchen account</p></div>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" id="tabLogin" role="tab">Log In</button>
+        <button type="button" class="tab" id="tabSignup" role="tab">Sign Up</button>
+      </div>
+      <div class="status" id="authStatus" role="status"></div>
+      <form class="face active" id="loginForm" novalidate>
+        <div class="field"><label for="loginEmail">Email Address</label><input id="loginEmail" type="email" autocomplete="email"></div>
+        <div class="field"><label for="loginPass">Password</label><div class="passbox"><input id="loginPass" type="password" autocomplete="current-password"><button type="button" class="toggle" data-target="loginPass">Show</button></div></div>
+        <button class="cta" type="submit">Enter Kitchen →</button>
+        <button class="link" type="button" data-guest>Browse Store as Guest</button>
+      </form>
+      <form class="face" id="signupForm" novalidate>
+        <div class="field"><label for="signupName">Full Name</label><input id="signupName" type="text" autocomplete="name"></div>
+        <div class="field"><label for="signupEmail">Email Address</label><input id="signupEmail" type="email" autocomplete="email"></div>
+        <div class="field"><label for="signupPhone">Mobile Number (for delivery &amp; M-Pesa)</label><input id="signupPhone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="signupPass">Create Password</label><div class="passbox"><input id="signupPass" type="password" autocomplete="new-password"><button type="button" class="toggle" data-target="signupPass">Show</button></div><div class="meter"><i id="meterFill"></i></div></div>
+        <button class="cta" type="submit">Create Munchy Account →</button>
+        <button class="link" type="button" data-guest>Browse Store as Guest</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- HOME -->
+<div class="app-view" id="view-home">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Hungry? <em>Munch</em> something delicious.</h1>
+      <p>Burgers, pizza, noodles and sweets from kitchens near you, at your door in minutes. Customize every bite and pay your way.</p>
+      <button type="button" class="cta" data-nav="menu">Order Now</button>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <div class="plate" style="width:160px;height:160px;font-size:4.6rem;top:80px;left:80px;z-index:3">🍔</div>
+      <div class="plate" style="width:100px;height:100px;font-size:2.8rem;top:5px;right:30px;background:#FFEBD6;animation-delay:.4s">🍕</div>
+      <div class="plate" style="width:108px;height:108px;font-size:3.1rem;bottom:10px;right:40px;background:#DCFCE7;animation-delay:.8s">🍜</div>
+      <div class="plate" style="width:80px;height:80px;font-size:2.2rem;top:10px;left:30px;background:#FCE4EC">🍩</div>
+      <div class="plate" style="width:76px;height:76px;font-size:2rem;bottom:20px;left:20px;background:#FFCCBC">🍟</div>
+    </div>
+  </div></div>
+  <section class="s how"><div class="wrap">
+    <h2 class="t">From tap to table</h2>
+    <div class="steps">
+      <div class="step"><div class="i">📱</div><h3>Choose &amp; customize</h3>Pick your size and add extra toppings.</div>
+      <div class="step"><div class="i">👩‍🍳</div><h3>We cook it fresh</h3>Your order goes straight to the kitchen.</div>
+      <div class="step"><div class="i">🛵</div><h3>Rider brings it hot</h3>Follow your order on the live tracker.</div>
+      <div class="step"><div class="i">💳</div><h3>Pay your way</h3>M-Pesa, card, wallet, bank transfer or cash.</div>
+    </div>
+  </div></section>
+</div>
+
+<!-- MENU -->
+<div class="app-view" id="view-menu"><section class="s"><div class="wrap">
+  <h2 class="t">Today’s Menu</h2>
+  <p class="sub">Tap Customize for sizes and toppings. 🚚 Free delivery on orders over KSh 1,500.</p>
+  <div class="filters" id="filters"></div>
+  <div id="categoryContainer"></div>
+</div></section></div>
+
+<!-- CHECKOUT -->
+<div class="app-view" id="view-checkout"><section class="s"><div class="wrap">
+  <h2 class="t">Your Order &amp; Checkout</h2>
+  <p class="sub">Review your meals, apply a promo code and choose how to pay.</p>
+  <p style="margin-top:14px"><button type="button" class="btn alt" data-nav="menu">← Add More Food</button></p>
+  <div class="co">
+    <div class="panel">
+      <div class="dbanner" id="deliveryBanner"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><h3>🛒 Cart Items</h3><button type="button" class="btn alt" id="clearCartBtn">Clear Cart</button></div>
+      <div id="items"></div>
+    </div>
+    <div class="panel calc">
+      <h3 style="margin-bottom:12px">🧾 Order Summary</h3>
+      <div class="promo"><input id="promoInput" type="text" placeholder="Promo code" aria-label="Promo code"><button type="button" class="btn dk" id="applyPromoBtn">Apply</button></div>
+      <p class="hint">Try: MUNCHY10 (10% off), NAKURU20 (20% off) or FREEDEL</p>
+      <div id="activePromoBadge"></div>
+      <div class="cbox">
+        <div class="cr"><span>Subtotal (<span id="calcCount">0</span> items)</span><span id="subtotal"></span></div>
+        <div class="cr d" id="discountRow" hidden><span>Promo Discount</span><span id="discount"></span></div>
+        <div class="cr"><span>Eco Packaging Fee</span><span id="packaging"></span></div>
+        <div class="cr"><span>Rider Delivery Fee</span><span id="delivery"></span></div>
+        <div class="cr"><span>VAT (16%)</span><span id="tax"></span></div>
+        <div class="tot"><span>Grand Total</span><span id="total"></span></div>
+      </div>
+      <div class="pay"><label for="deliveryAddress">Delivery Location / Drop-off</label><input id="deliveryAddress" type="text" placeholder="e.g. Section 58, Nakuru" autocomplete="street-address"></div>
+      <div class="pay"><label for="payment">Preferred Payment Method</label>
+        <select id="payment">
+          <option value="mpesa">📱 M-Pesa / Airtel Money (STK Push)</option>
+          <option value="card">💳 Credit / Debit Card</option>
+          <option value="cash">💵 Cash on Delivery</option>
+          <option value="wallet">⚡ Apple Pay / Google Pay</option>
+          <option value="bank">🏦 Instant Bank Transfer (PesaLink)</option>
+        </select><div id="paymentExtra"></div></div>
+      <button type="button" class="cta" style="width:100%" id="checkout">Place Order Now</button>
+    </div>
+  </div>
+</div></section></div>
+</main>
+
+<footer id="ftr" hidden><div class="wrap">
+  <div><div class="logo" style="cursor:default">MUNCHY</div>Hot food, delivered fast.</div>
+  <div>Orders: +254 718 777 550<br>hello@munchy.example</div>
+  <div>Open daily, 8:00 am to 1:00 am<br>© 2026 Munchy</div>
+  <div>Find us on Instagram and Facebook<br>@munchy_food</div>
+</div></footer>
+
+<!-- Customize modal -->
+<div class="modal" id="customModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="mcard">
+    <button type="button" class="x" id="closeModal" aria-label="Close">×</button>
+    <div class="mhero" id="modalIcon"></div>
+    <div class="mbody">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 id="modalTitle"></h3><b id="modalBasePrice" style="color:var(--primary-dark)"></b></div>
+      <p class="sub" id="modalDesc" style="margin-top:-6px"></p>
+      <div><b>1. Choose size / portion</b><div class="opts" id="sizeOptions" style="margin-top:8px"></div></div>
+      <div><b>2. Extra toppings &amp; add-ons</b><div class="addons" id="addonOptions" style="margin-top:8px"></div></div>
+      <div class="field"><label for="kitchenNote">3. Special kitchen instructions (optional)</label><input type="text" id="kitchenNote" maxlength="80"></div>
+      <div class="mfoot">
+        <div class="qty"><button type="button" id="modalDec" aria-label="Fewer">−</button><span id="modalQty">1</span><button type="button" id="modalInc" aria-label="More">+</button></div>
+        <button type="button" class="cta" style="flex:1;padding:11px" id="confirmCustomAdd">Add to Cart • <span id="modalTotal"></span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Receipt modal -->
+<div class="modal" id="receiptModal" hidden role="dialog" aria-modal="true" aria-labelledby="rTitle">
+  <div class="mcard">
+    <button type="button" class="x" id="closeReceipt" aria-label="Close">×</button>
+    <div class="rhead"><h3 id="rTitle">Order Confirmed!</h3><span class="rid" id="receiptOrderNum"></span></div>
+    <div class="mbody">
+      <div class="eta"><div><small>ESTIMATED ARRIVAL</small><div id="receiptAddr" style="font-weight:800;font-size:.9rem"></div></div><b id="etaCountdown">25:00</b></div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="ts" id="step1"><span>✅</span>1. Order received &amp; paid</div>
+        <div class="ts" id="step2"><span>👩‍🍳</span>2. Chef is preparing your meal</div>
+        <div class="ts" id="step3"><span>🛵</span>3. Rider picked up &amp; heading to you</div>
+        <div class="ts" id="step4"><span>🎉</span>4. Delivered hot at your doorstep</div>
+      </div>
+      <div class="rsum" id="receiptDetails"></div>
+      <button type="button" class="cta" id="doneReceiptBtn">Back to Menu</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>

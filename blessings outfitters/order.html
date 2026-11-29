@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blessing Outfitters | Order Uniforms &amp; Checkout</title>
+  <meta name="description" content="Browse school uniform departments, see live KSh totals in your unified cart calculator, and complete checkout.">
+  <link href="blessings.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip" href="#shop">Skip to uniform categories</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Blessing Outfitters home">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span>Blessing Outfitters</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="order.html" aria-current="page">Order Uniforms</a>
+      <a href="index.html#how">How to order</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="cart-btn" href="#checkoutHub" aria-label="Jump to unified order cart and calculator">
+      Cart <span class="cart-count" id="cartCount">0</span>
+    </a>
+  </header>
+
+  <main id="top">
+    <section class="shop" id="shop">
+      <div class="section-head">
+        <div>
+          <h1>Order Uniforms &amp; Accessories</h1>
+          <p class="section-sub">Pick items from each floating department card. Every item added updates your unified cart &amp; KSh calculator immediately.</p>
+        </div>
+        <div class="controls">
+          <label class="search">
+            <span class="sr-only">Search products</span>
+            <input type="search" id="search" placeholder="Search shirts, tunics, shoes, bags, socks">
+          </label>
+          <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+        </div>
+      </div>
+
+      <div class="order-layout">
+        <!-- Left Column: Floating Department Cards -->
+        <div class="category-stack">
+          <div id="categoryContainer"></div>
+          <p class="empty" id="emptyMsg" hidden>No products match your search. Clear the search or pick another category.</p>
+        </div>
+
+        <!-- Right Column: 3 Distinct Floating Checkout Cards -->
+        <aside class="checkout-column" id="checkoutHub" aria-label="Checkout Workspace">
+
+          <!-- FLOATING CARD 1: Unified Order Cart, Cart List & Live Calculator -->
+          <section class="floating-panel panel-cart" aria-labelledby="cartCalcHeading">
+            <div class="panel-ribbon"></div>
+            <div class="panel-head">
+              <div>
+                <span class="panel-step">Step 1 &bull; Live Summary</span>
+                <h2 id="cartCalcHeading">Order Cart &amp; Calculator</h2>
+              </div>
+              <button class="link-btn" type="button" id="clearCart">Clear cart</button>
+            </div>
+
+            <div class="delivery-meter" id="deliveryBanner">
+              Add <strong>KSh 5,000</strong> to unlock <strong>FREE delivery</strong>!
+            </div>
+
+            <!-- Cart List inside the same unified card -->
+            <div class="unified-cart-body">
+              <ul class="cart-list" id="cartList"></ul>
+              <p class="empty" id="cartEmpty">Your cart is empty. Pick any uniform from the department cards to see it calculate here.</p>
+            </div>
+
+            <!-- Live Calculator directly joined inside the same card -->
+            <div class="calc-ledger" aria-label="Live order calculator">
+              <div class="calc-row">
+                <span>Picked Items Total (<span id="calcQty">0</span> pcs)</span>
+                <strong id="calcItemsSum">KSh 0</strong>
+              </div>
+              <div class="calc-row">
+                <span>Woven Packaging &amp; Tagging</span>
+                <span id="calcPackaging">KSh 0</span>
+              </div>
+              <div class="calc-row">
+                <span>Courier / School Delivery</span>
+                <span id="calcDelivery">KSh 0</span>
+              </div>
+              <div class="calc-row">
+                <span>VAT (16% Included)</span>
+                <span id="calcVat">KSh 0</span>
+              </div>
+              <div class="calc-row discount-row" id="discountRow" hidden>
+                <span>School Bulk Discount (5%)</span>
+                <span id="calcDiscount">- KSh 0</span>
+              </div>
+              <div class="calc-grand">
+                <div>
+                  <span class="grand-label">Total Sum to Pay</span>
+                  <small class="grand-note">Updates live as you add items</small>
+                </div>
+                <strong class="grand-amount" id="cartTotal">KSh 0</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- FLOATING CARD 2: Payment Methods Card -->
+          <section class="floating-panel panel-payment" aria-labelledby="paymentHeading">
+            <div class="panel-ribbon ribbon-navy"></div>
+            <div class="panel-head">
+              <div>
+                <span class="panel-step">Step 2 &bull; Flexible Billing</span>
+                <h2 id="paymentHeading">Payment Methods</h2>
+              </div>
+              <span class="currency-pill">KSh Only</span>
+            </div>
+
+            <div class="payment-options" id="paymentMethods" role="radiogroup" aria-label="Choose preferred payment method">
+              <label class="pay-option selected">
+                <input type="radio" name="payMethod" value="mpesa" checked>
+                <span class="pay-icon" aria-hidden="true">📱</span>
+                <span class="pay-text">
+                  <strong>M-Pesa Express (STK Push)</strong>
+                  <small>Instant prompt sent to your Safaricom line</small>
+                </span>
+              </label>
+
+              <label class="pay-option">
+                <input type="radio" name="payMethod" value="airtel">
+                <span class="pay-icon" aria-hidden="true">📲</span>
+                <span class="pay-text">
+                  <strong>Airtel Money</strong>
+                  <small>Fast mobile payment via Airtel Money</small>
+                </span>
+              </label>
+
+              <label class="pay-option">
+                <input type="radio" name="payMethod" value="card">
+                <span class="pay-icon" aria-hidden="true">💳</span>
+                <span class="pay-text">
+                  <strong>Debit / Credit Card</strong>
+                  <small>Visa, Mastercard &amp; UnionPay accepted</small>
+                </span>
+              </label>
+
+              <label class="pay-option">
+                <input type="radio" name="payMethod" value="bank">
+                <span class="pay-icon" aria-hidden="true">🏦</span>
+                <span class="pay-text">
+                  <strong>Bank Transfer / PesaLink</strong>
+                  <small>Direct KCB, Equity, or Co-op transfer</small>
+                </span>
+              </label>
+
+              <label class="pay-option">
+                <input type="radio" name="payMethod" value="cod">
+                <span class="pay-icon" aria-hidden="true">💵</span>
+                <span class="pay-text">
+                  <strong>Cash on Delivery</strong>
+                  <small>Pay upon delivery at home or school gate</small>
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <!-- FLOATING CARD 3: Customer & Payment Details Card -->
+          <section class="floating-panel panel-customer" aria-labelledby="customerHeading">
+            <div class="panel-ribbon ribbon-gold"></div>
+            <div class="panel-head">
+              <div>
+                <span class="panel-step">Step 3 &bull; Finalize Order</span>
+                <h2 id="customerHeading">Customer &amp; Payment Details</h2>
+              </div>
+            </div>
+
+            <form class="order-form" id="orderForm" novalidate>
+              <label>Parent / Guardian Full Name *
+                <input type="text" id="custName" autocomplete="name" placeholder="e.g. Grace Wanjiku" required>
+              </label>
+
+              <label>Contact Phone Number *
+                <input type="tel" id="custPhone" autocomplete="tel" placeholder="e.g. 0728 653 927" required>
+              </label>
+
+              <label>Delivery Location or School Name
+                <input type="text" id="custAddress" placeholder="e.g. Nakuru Town / St. Mary's Primary">
+              </label>
+
+              <!-- Dynamic Payment Account / Reference Field synced with Card 2 -->
+              <div class="pay-details-box" id="payDetailsBox"></div>
+
+              <label>Special Tailoring or Name-Tape Notes (Optional)
+                <input type="text" id="custNotes" placeholder="e.g. Print 'AMANI K.' on woven labels">
+              </label>
+
+              <p class="form-error" id="formError" role="alert" hidden></p>
+
+              <button class="btn btn-primary full-btn submit-order-btn" type="submit">
+                Confirm &amp; Send Order (<span id="btnTotalBadge">KSh 0</span>)
+              </button>
+              <p class="secure-footnote">🔒 Order summary is sent directly to Blessing Outfitters via WhatsApp for instant confirmation.</p>
+            </form>
+          </section>
+
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div>
+      <strong>Blessing Outfitters</strong>
+      <p>School uniforms &amp; accessories.</p>
+    </div>
+    <div>
+      <p>Phone: <span id="footPhone">+254 728 653 927</span></p>
+      <p>Email: hello@blessingoutfitters.example</p>
+    </div>
+    <div>
+      <p>Mon to Sat, 8:00 am to 8:00 pm</p>
+      <p>&copy; <span id="year"></span> Blessing Outfitters</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
